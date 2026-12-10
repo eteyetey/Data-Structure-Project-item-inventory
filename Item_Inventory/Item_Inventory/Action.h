@@ -1,5 +1,4 @@
-
-#pragma once
+﻿#pragma once
 
 #include <string>
 #include <vector>
@@ -43,16 +42,12 @@ private:
     void saveData();
     void loadData();
 
-    // 인벤토리 정렬
     void sortInventory();
-
-    // 인벤토리 검색
     void searchInventory();
+    void printSearchResults(const std::vector<SearchResult>& results);
 
-    // 검색 결과 출력
-    void printSearchResults(
-        const std::vector<SearchResult>& results
-    );
+    // 즐겨찾기 등록 및 해제
+    void toggleFavorite();
 
 public:
     void run();

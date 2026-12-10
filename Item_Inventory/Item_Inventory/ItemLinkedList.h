@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <functional>
 #include <vector>
@@ -13,10 +13,12 @@ enum class SortField {
     AddedTime,
     Rarity
 };
+
 // 검색 결과
 struct SearchResult {
     int slot;
     Item item;
+    bool favorite = false;
 };
 
 // 아이템을 삽입, 삭제할 일이 빈번하므로 연결리스트 구조 사용
@@ -26,10 +28,10 @@ public:
     Item data;
     ItemNode* prev;
     ItemNode* next;
+    bool favorite = false; // 슬롯 단위 즐겨찾기
 
     ItemNode(const Item& item);
 };
-
 
 class ItemLinkedList {
 private:
@@ -37,8 +39,10 @@ private:
     ItemNode* tail;
     int size;
 
+    // 인덱스에 해당하는 노드 찾기
+    ItemNode* getNode(int index) const;
+
 public:
-    // 생성자 / 소멸자
     ItemLinkedList();
     ~ItemLinkedList();
 
@@ -60,18 +64,22 @@ public:
     // 같은 ID를 가진 모든 아이템 삭제
     bool removeById(int id);
 
-    // 현재 아이템 개수 반환
     int getSize() const;
-
-    // 리스트가 비어있는지 확인
     bool isEmpty() const;
-
-    // 전체 리스트 비우기
     void clear();
 
-    void sortItems(SortField field, bool ascending = true);//정렬
+    void sortItems(SortField field, bool ascending = true);
+
     // 조건을 만족하는 아이템과 슬롯 번호 반환
-    vector<SearchResult> findMatchingSlots(
-        const std::function<bool(const Item&)>& condition
-    ) const;
+    vector<SearchResult> findMatchingSlots(const std::function<bool(const Item&)>& condition) const;
+
+    // 즐겨찾기 여부 확인 및 변경
+    bool isFavorite(int index) const;
+    bool setFavorite(int index, bool favorite);
+
+    // 즐겨찾기 슬롯을 앞으로 모음
+    void prioritizeFavorites();
+
+    // 현재 연결 순서대로 노드 반환
+    vector<ItemNode*> getNodes() const;
 };
