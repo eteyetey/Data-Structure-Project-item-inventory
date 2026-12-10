@@ -43,7 +43,17 @@ private:
     void saveData();
     void loadData();
 
+    // 인벤토리 정렬
     void sortInventory();
+
+    // 인벤토리 검색
+    void searchInventory();
+
+    // 검색 결과 출력
+    void printSearchResults(
+        const std::vector<SearchResult>& results
+    );
+
 public:
     void run();
 };

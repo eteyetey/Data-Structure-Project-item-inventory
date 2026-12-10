@@ -82,4 +82,20 @@ public:
     int getMaxStack() const;
 
     void sortItems(SortField field, bool ascending = true);
+
+    // 아이템 검색
+    vector<SearchResult> searchById(int id) const;
+
+    vector<SearchResult> searchByName(
+        const string& keyword
+    ) const;
+
+    vector<SearchResult> searchByCategory(
+        const string& keyword
+    ) const;
+
+    vector<SearchResult> searchByRarity(
+        int rarity
+    ) const;
+
 };

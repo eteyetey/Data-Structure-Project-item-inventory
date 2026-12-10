@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <vector>
 #include "Item.h"
 
@@ -11,6 +12,11 @@ enum class SortField {
     Quantity,
     AddedTime,
     Rarity
+};
+// 검색 결과
+struct SearchResult {
+    int slot;
+    Item item;
 };
 
 // 아이템을 삽입, 삭제할 일이 빈번하므로 연결리스트 구조 사용
@@ -64,4 +70,8 @@ public:
     void clear();
 
     void sortItems(SortField field, bool ascending = true);//정렬
+    // 조건을 만족하는 아이템과 슬롯 번호 반환
+    vector<SearchResult> findMatchingSlots(
+        const std::function<bool(const Item&)>& condition
+    ) const;
 };

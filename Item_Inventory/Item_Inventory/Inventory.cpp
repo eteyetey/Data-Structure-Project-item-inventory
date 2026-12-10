@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <ctime>
 #include <iomanip>
+#include <cctype>
 
 using namespace std;
 
@@ -569,4 +570,99 @@ void Inventory::sortItems(SortField field, bool ascending) {
     for (auto& entry : itemMap) {
         entry.second = items.findById(entry.first);
     }
+}
+
+
+// 영문 문자열을 소문자로 변환
+static string toLowerCase(string text) {
+
+    for (char& ch : text) {
+        ch = static_cast<char>(
+            std::tolower(
+                static_cast<unsigned char>(ch)
+            )
+            );
+    }
+
+    return text;
+}
+
+
+// ID 검색
+vector<SearchResult> Inventory::searchById(
+    int id
+) const {
+
+    // Map에서 해당 ID가 존재하는지 먼저 확인
+    if (itemMap.find(id) == itemMap.end()) {
+        return {};
+    }
+
+    // 현재 슬롯 번호까지 함께 검색
+    return items.findMatchingSlots(
+        [id](const Item& item) {
+            return item.getId() == id;
+        }
+    );
+}
+
+
+// 이름 검색
+vector<SearchResult> Inventory::searchByName(
+    const string& keyword
+) const {
+
+    if (keyword.empty()) {
+        return {};
+    }
+
+    string target = toLowerCase(keyword);
+
+    return items.findMatchingSlots(
+        [target](const Item& item) {
+
+            string name = toLowerCase(
+                item.getName()
+            );
+
+            return name.find(target) != string::npos;
+        }
+    );
+}
+
+
+// 카테고리 검색
+vector<SearchResult> Inventory::searchByCategory(
+    const string& keyword
+) const {
+
+    if (keyword.empty()) {
+        return {};
+    }
+
+    string target = toLowerCase(keyword);
+
+    return items.findMatchingSlots(
+        [target](const Item& item) {
+
+            string category = toLowerCase(
+                item.getCategory()
+            );
+
+            return category.find(target) != string::npos;
+        }
+    );
+}
+
+
+// 희귀도 검색
+vector<SearchResult> Inventory::searchByRarity(
+    int rarity
+) const {
+
+    return items.findMatchingSlots(
+        [rarity](const Item& item) {
+            return item.getRarity() == rarity;
+        }
+    );
 }

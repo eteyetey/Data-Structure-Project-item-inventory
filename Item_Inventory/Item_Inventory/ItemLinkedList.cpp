@@ -317,3 +317,30 @@ void ItemLinkedList::sortItems(SortField field, bool ascending) {
         nodes[i]->next = i == size - 1 ? nullptr : nodes[i + 1];
     }
 }
+
+// 조건에 맞는 아이템 검색
+vector<SearchResult> ItemLinkedList::findMatchingSlots(
+    const std::function<bool(const Item&)>& condition
+) const {
+
+    vector<SearchResult> result;
+
+    const ItemNode* current = head;
+
+    int slot = 0;
+
+    while (current != nullptr) {
+
+        if (condition(current->data)) {
+            result.push_back({
+                slot,
+                current->data
+                });
+        }
+
+        current = current->next;
+        slot++;
+    }
+
+    return result;
+}
